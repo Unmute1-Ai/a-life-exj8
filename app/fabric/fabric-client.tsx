@@ -30,7 +30,7 @@ export default function FabricClient() {
  function exportRun(){if(!result)return;const blob=new Blob([JSON.stringify(result,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="u1-cognitive-fabric-run.json";a.click();URL.revokeObjectURL(url);}
  return <main className={styles.shell}>
   <a className={styles.skip} href="#fabric-main">Skip to main content</a>
-  <header className={styles.header}><a href="/" className={styles.back}>← U1 ORGANISM</a><p className={styles.kicker}>UNMUTE1AI / RESEARCH SYSTEMS</p><h1>Cognitive <em>Fabric</em></h1>
+  <header className={styles.header}><Link href="/" className={styles.back}>← U1 ORGANISM</Link><p className={styles.kicker}>UNMUTE1AI / RESEARCH SYSTEMS</p><h1>Cognitive <em>Fabric</em></h1>
    <p className={styles.lede}>A system that can hold competing interpretations without pretending they are the same thing.</p>
    <div className={styles.rule}>ACCESSIBILITY FIRST <span>·</span> INTERPRETATION ≠ AUTHORIZATION <span>·</span> HUMAN INTERRUPT ALWAYS WINS</div>
   </header>
