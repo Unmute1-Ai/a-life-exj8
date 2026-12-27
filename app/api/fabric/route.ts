@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { buildPluralEvidenceGraph, interruptFabric, type Assessment, type FabricEvent, type Modality } from "@/lib/cognitive-fabric";
+import { buildPluralEvidenceGraph, interruptFabric, verifyFabricChain, type Assessment, type FabricEvent, type Modality } from "@/lib/cognitive-fabric";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -36,9 +36,12 @@ export async function GET() {
 }
 export async function POST(request: Request) {
   try {
+    const contentLength = Number(request.headers.get("content-length") || 0);
+    if (contentLength > 100_000) return NextResponse.json({ error: "Request exceeds 100 KB." }, { status: 413 });
     const body = await request.json();
     if (body?.mode === "interrupt") {
       const events = Array.isArray(body.events) ? body.events as FabricEvent[] : [];
+      if (events.length > 500 || !verifyFabricChain(events)) return NextResponse.json({ error: "Invalid or oversized event chain." }, { status: 400 });
       const modality = modalities.has(body.modality) ? body.modality as Modality : "text";
       const result = interruptFabric(events, { modality, intent: "interrupt", content: String(body.content || "Human interrupted the current plan"),
         interrupt: true, consentScope: "analysis-only" });
