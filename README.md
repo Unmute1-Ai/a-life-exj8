@@ -11,6 +11,10 @@ Unmute1AI's adaptive intelligence organism. The architecture coordinates percept
 - Advisory-only execution posture: model responses cannot execute actions or grant permissions.
 - SHA-256 digest receipt with explicit limitations.
 
+## Cognitive Fabric research surface
+
+Open `/fabric` from the organism dashboard or visit `http://localhost:3000/fabric` after startup. Cognitive Fabric runs four independent perspectives (Context, Skeptic, Accessibility, Safety), stores their outputs as separate interpretations, records explicit falsification challenges, preserves evidence lineage, and emits a tamper-evident event chain. It intentionally leaves confidence and uncertainty unscored until calibrated against labeled evaluation data. A lexical-divergence proxy is labeled as such and must not be mistaken for semantic disagreement. Human interruption is supported across text, voice, sign, switch, tap, and assistive-technology modality labels; real device adapters remain future integration work.
+
 ## Run locally
 Requires Node.js 20.9+ (Node 24 recommended) and npm.
 
