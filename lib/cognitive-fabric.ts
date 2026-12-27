@@ -66,6 +66,13 @@ export function buildPluralEvidenceGraph(input: string, modality: Modality, asse
     return { ...assessment, id, confidence: null, uncertainty: null, evidence: [observationId] };
   });
   const divergence = lexicalDivergence(assessments);
+  for (const item of interpretations) {
+    appendEvent(events, "challenge", "skeptic", {
+      targetInterpretationId: item.id,
+      question: "What evidence would falsify or materially change this interpretation?",
+      reason: "Preserve the interpretation while requiring a path to disconfirmation."
+    });
+  }
   const inquiries = interpretations.map((item, index) => ({
     id: "q-" + index, target: item.id,
     question: `What observation would falsify or materially change the ${item.label} interpretation?`,
