@@ -1,0 +1,26 @@
+name: Cognitive Fabric CI
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "app/fabric/**"
+      - "app/api/fabric/**"
+      - "lib/cognitive-fabric*"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/cognitive-fabric.yml"
+  push:
+    branches: [research/cognitive-fabric]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm install
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
