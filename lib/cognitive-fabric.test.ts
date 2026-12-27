@@ -8,6 +8,7 @@ const assessments = [
 ];
 describe("U1 Cognitive Fabric",()=>{
  it("preserves independent interpretations",()=>{const g=buildPluralEvidenceGraph("The accessible entrance is locked.","text",assessments);expect(g.interpretations).toHaveLength(4);expect(g.events.length).toBeGreaterThan(4);});
+ it("records a challenge for each interpretation",()=>{const g=buildPluralEvidenceGraph("test","text",assessments);expect(g.events.filter(e=>e.kind==="challenge")).toHaveLength(4);});
  it("produces a verifiable hash chain",()=>{const g=buildPluralEvidenceGraph("test","text",assessments);expect(verifyFabricChain(g.events)).toBe(true);});
  it("detects tampering",()=>{const g=buildPluralEvidenceGraph("test","text",assessments);const e=[...g.events] as FabricEvent[];e[0]={...e[0],actorId:"tampered"};expect(verifyFabricChain(e)).toBe(false);});
  it("records human interruption without deleting history",()=>{const g=buildPluralEvidenceGraph("test","text",assessments);const prior=g.events.length;const r=interruptFabric(g.events,{modality:"switch",intent:"interrupt",content:"Stop",interrupt:true,consentScope:"analysis-only"});expect(r.planStatus).toBe("interrupted");expect(g.events.length).toBe(prior+1);expect(verifyFabricChain(g.events)).toBe(true);});
