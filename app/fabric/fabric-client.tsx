@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import type { FabricEvent, Modality } from "@/lib/cognitive-fabric";
 import styles from "./fabric.module.css";
