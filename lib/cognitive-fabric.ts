@@ -16,7 +16,6 @@ export type FabricEvent = {
   payload: Record<string, unknown>; previousHash: string; eventHash: string;
 };
 
-function canonical(value: unknown) { return JSON.stringify(value, Object.keys(value as object).sort()); }
 function digest(value: string) { return createHash("sha256").update(value).digest("hex"); }
 export function appendEvent(events: FabricEvent[], kind: EventKind, actorId: string, payload: Record<string, unknown>): FabricEvent {
   const body = { eventId: randomUUID(), kind, createdAt: new Date().toISOString(), actorId, payload,
@@ -87,6 +86,7 @@ export function attentionScore(item: { uncertainty: number; disagreement: number
     (0.30 * item.relevance) + item.accessibilityImpact) / Math.max(0.05, item.estimatedCost);
 }
 export function interruptFabric(events: FabricEvent[], envelope: InteractionEnvelope) {
+  if (!verifyFabricChain(events)) throw new Error("Cannot append to an invalid event chain.");
   if (!envelope.interrupt || envelope.intent === "continue") throw new Error("An interrupt must explicitly redirect, correct, or interrupt.");
   if (envelope.consentScope !== "analysis-only") throw new Error("Unsupported consent scope.");
   const event = appendEvent(events, "human_interrupt", "human", envelope as unknown as Record<string, unknown>);
