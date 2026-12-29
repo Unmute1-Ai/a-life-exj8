@@ -2,6 +2,28 @@
 
 Unmute1AI's adaptive intelligence organism. The architecture coordinates perception, application-level Mixture of Experts (MoE), Mixture of Agents (MoA) synthesis, falsification, experience, and U1Si-Q authority. U1Si-Q is an organism subsystem, not a firewall metaphor.
 
+## Visual walkthrough
+
+![First screen: the U1 Organism hero and live system map (Perception, MoE routing, MoA synthesis, Falsification, Experience, U1Si-Q)](docs/walkthrough/01-home-system-map.png)
+First screen: the hero and live system map, with the U1 core shown as "Standing by".
+
+![Interaction section with the "Model provider not configured" status and the provider-connection notice](docs/walkthrough/02-interaction-provider-notice.png)
+The interaction section with no `MODEL_API_KEY` set: the status badge says the provider is not configured and a notice explains that the build will not make up model output.
+
+![Starting point 03 loaded into the input box, character counter at 103/6000 and the Run Organism button enabled](docs/walkthrough/03-starting-point-selected.png)
+Clicking a starting point fills the input, updates the character counter and enables Run Organism.
+
+![Turn not completed card: model provider is not connected, no synthetic answer substituted, no action executed](docs/walkthrough/04-turn-not-completed.png)
+Running a turn without a provider fails closed: the API returns 503 and the UI shows "Turn not completed" with no synthetic answer and no action executed.
+
+![Mixture of Experts specialist list, Mixture of Agents steps and the Experience ledger awaiting verified experience](docs/walkthrough/05-experts-agents-ledger.png)
+The architecture panels: six available specialists (Mixture of Experts), the four-step Mixture of Agents flow, and the Experience ledger, which waits for verified outcomes.
+
+![Mobile view at 390x844 of the interaction section with the stacked composer and starting points](docs/walkthrough/06-mobile-interaction.png)
+Mobile layout (390x844): the interaction section stacks into a single column.
+
+Captured 2026-12-28 from a local production build (`npm install && npm run build && npx next start -p 5220`) with headless Microsoft Edge driven by Playwright at 1280x800 (mobile 390x844). No model provider was configured, so the organism output (integrated assessment, specialist signals, SHA-256 receipt and turn-report download) is not shown; it needs `MODEL_API_KEY`.
+
 ## Implemented
 - Responsive organism operator UI.
 - Server-side specialist routing across Context, Pattern, Prediction, Critic, Safety, and Accessibility.
